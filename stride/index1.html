@@ -1,0 +1,1637 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>Nexus Play – Game Store</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --bg: #0a0818;
+                --card: #161232;
+                --tx: #f1f0ff;
+                --mut: #a9a6d0;
+                --a: #27e8ff;
+                --b: #ff3fd8;
+                --c: #8a5cff;
+                --line: rgba(255, 255, 255, .12);
+                color-scheme: dark;
+                box-sizing: border-box;
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px)
+            }
+
+            @media (prefers-color-scheme:dark) {
+                :root:not([data-theme="light"]) {
+                    --bg: #0a0818
+                }
+            }
+
+            :root[data-theme="dark"] {
+                --bg: #0a0818
+            }
+
+            html {
+                scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+                scroll-behavior: smooth
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--tx);
+                font-family: Rajdhani, system-ui, sans-serif;
+                font-size: 18px;
+                line-height: 1.5;
+                overflow-x: hidden
+            }
+
+            h1,
+            h2,
+            h3,
+            .logo {
+                font-family: Orbitron, Impact, sans-serif;
+                margin: 0
+            }
+
+            #bg {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0
+            }
+
+            #glow {
+                position: fixed;
+                width: 360px;
+                height: 360px;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 1;
+                background: radial-gradient(circle, rgba(138, 92, 255, .22), transparent 65%);
+                transform: translate(-50%, -50%);
+                left: 50%;
+                top: 30%
+            }
+
+            main,
+            header,
+            footer {
+                position: relative;
+                z-index: 2
+            }
+
+            header {
+                position: sticky;
+                top: env(safe-area-inset-top, 0px);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 5vw;
+                background: rgba(10, 8, 24, .72);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--line);
+                z-index: 5
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0 0 auto;
+                height: env(safe-area-inset-top, 0px);
+                background: rgba(10, 8, 24, .72);
+                z-index: 4
+            }
+
+            .logo {
+                font-size: 20px;
+                letter-spacing: 2px;
+                color: var(--a)
+            }
+
+            nav {
+                display: flex;
+                gap: 22px;
+                align-items: center
+            }
+
+            nav a {
+                color: var(--tx);
+                text-decoration: none;
+                font-weight: 600
+            }
+
+            nav a:hover {
+                color: var(--a)
+            }
+
+            button {
+                font: inherit;
+                cursor: pointer;
+                color: inherit
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--a);
+                outline-offset: 3px
+            }
+
+            .cartbtn {
+                position: relative;
+                background: none;
+                border: 1px solid var(--a);
+                border-radius: 10px;
+                padding: 6px 14px;
+                color: var(--a)
+            }
+
+            .cartbtn b {
+                position: absolute;
+                top: -9px;
+                right: -9px;
+                background: var(--b);
+                color: #fff;
+                border-radius: 99px;
+                min-width: 22px;
+                height: 22px;
+                font-size: 13px;
+                display: grid;
+                place-items: center
+            }
+
+            .hero {
+                min-height: 88vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 0 5vw;
+                max-width: 760px
+            }
+
+            .hero h1 {
+                font-size: clamp(40px, 8vw, 92px);
+                font-weight: 900;
+                line-height: 1;
+                position: relative;
+                letter-spacing: 2px
+            }
+
+            .hero h1::before,
+            .hero h1::after {
+                content: attr(data-t);
+                position: absolute;
+                inset: 0;
+                opacity: .8
+            }
+
+            .hero h1::before {
+                color: var(--b);
+                animation: gl1 3.2s infinite steps(1)
+            }
+
+            .hero h1::after {
+                color: var(--a);
+                animation: gl2 3.2s infinite steps(1)
+            }
+
+            .hero h1 span {
+                position: relative;
+                z-index: 1
+            }
+
+            @keyframes gl1 {
+
+                0%,
+                90%,
+                100% {
+                    transform: none;
+                    clip-path: inset(0 0 100% 0)
+                }
+
+                91% {
+                    transform: translate(-5px, 2px);
+                    clip-path: inset(20% 0 50% 0)
+                }
+
+                95% {
+                    transform: translate(4px, -2px);
+                    clip-path: inset(60% 0 10% 0)
+                }
+            }
+
+            @keyframes gl2 {
+
+                0%,
+                90%,
+                100% {
+                    transform: none;
+                    clip-path: inset(0 0 100% 0)
+                }
+
+                92% {
+                    transform: translate(5px, -2px);
+                    clip-path: inset(40% 0 30% 0)
+                }
+
+                96% {
+                    transform: translate(-4px, 2px);
+                    clip-path: inset(5% 0 70% 0)
+                }
+            }
+
+            .hero p {
+                color: var(--mut);
+                font-size: 22px;
+                max-width: 520px;
+                margin: 18px 0 28px
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 13px 28px;
+                border: 0;
+                border-radius: 12px;
+                font-weight: 600;
+                font-size: 18px;
+                text-decoration: none;
+                background: linear-gradient(120deg, var(--c), var(--b));
+                color: #fff;
+                box-shadow: 0 8px 30px rgba(255, 63, 216, .35);
+                transition: transform .15s
+            }
+
+            .btn:hover {
+                transform: translateY(-3px) scale(1.03)
+            }
+
+            .btn.alt {
+                background: none;
+                border: 1px solid var(--a);
+                color: var(--a);
+                box-shadow: none;
+                margin-left: 10px
+            }
+
+            .stats {
+                display: flex;
+                gap: 34px;
+                margin-top: 40px;
+                color: var(--mut)
+            }
+
+            .stats b {
+                display: block;
+                font-family: Orbitron, sans-serif;
+                font-size: 26px;
+                color: var(--tx)
+            }
+
+            section {
+                padding: 70px 5vw
+            }
+
+            h2 {
+                font-size: clamp(26px, 4vw, 40px);
+                margin-bottom: 8px
+            }
+
+            .sub {
+                color: var(--mut);
+                margin: 0 0 26px
+            }
+
+            .flash {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                align-items: center;
+                justify-content: space-between;
+                background: linear-gradient(100deg, rgba(255, 63, 216, .2), rgba(39, 232, 255, .15));
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 18px 24px;
+                margin-bottom: 30px
+            }
+
+            .flash strong {
+                font-family: Orbitron, sans-serif;
+                font-size: 26px;
+                color: var(--a);
+                font-variant-numeric: tabular-nums
+            }
+
+            .filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 26px
+            }
+
+            .filters button {
+                background: none;
+                border: 1px solid var(--line);
+                border-radius: 99px;
+                padding: 6px 18px
+            }
+
+            .filters button.on {
+                background: var(--a);
+                color: #06121a;
+                border-color: var(--a);
+                font-weight: 600
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 24px
+            }
+
+            .card {
+                transform-style: preserve-3d;
+                transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+                transition: transform .12s;
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                overflow: hidden;
+                position: relative
+            }
+
+            .card::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .18), transparent 55%)
+            }
+
+            .art {
+                height: 150px;
+                display: grid;
+                place-items: center;
+                font-size: 72px;
+                position: relative
+            }
+
+            .art i {
+                font-style: normal;
+                transform: translateZ(50px);
+                filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .5));
+                transition: transform .3s
+            }
+
+            .card:hover .art i {
+                transform: translateZ(70px) scale(1.15) rotate(-6deg)
+            }
+
+            .body {
+                padding: 16px 18px 18px
+            }
+
+            .body h3 {
+                font-size: 17px
+            }
+
+            .meta {
+                display: flex;
+                justify-content: space-between;
+                color: var(--mut);
+                margin: 4px 0 12px
+            }
+
+            .row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center
+            }
+
+            .price b {
+                font-size: 22px;
+                color: var(--a)
+            }
+
+            .price s {
+                color: var(--mut);
+                margin-left: 8px
+            }
+
+            .add {
+                background: linear-gradient(120deg, var(--c), var(--b));
+                border: 0;
+                border-radius: 10px;
+                padding: 7px 16px;
+                color: #fff;
+                font-weight: 600
+            }
+
+            .add:active {
+                transform: scale(.92)
+            }
+
+            .loot {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 60px;
+                justify-content: center
+            }
+
+            .scene {
+                perspective: 700px;
+                width: 160px;
+                height: 160px;
+                display: grid;
+                place-items: center;
+                cursor: pointer;
+                background: none;
+                border: 0
+            }
+
+            .cube {
+                width: 110px;
+                height: 110px;
+                position: relative;
+                transform-style: preserve-3d;
+                animation: spin 9s linear infinite
+            }
+
+            .cube.fast {
+                animation-duration: .6s
+            }
+
+            .cube i {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                font-size: 44px;
+                font-style: normal;
+                border: 2px solid var(--a);
+                background: rgba(39, 232, 255, .1);
+                box-shadow: inset 0 0 24px rgba(39, 232, 255, .35)
+            }
+
+            .cube i:nth-child(1) {
+                transform: translateZ(55px)
+            }
+
+            .cube i:nth-child(2) {
+                transform: rotateY(90deg) translateZ(55px)
+            }
+
+            .cube i:nth-child(3) {
+                transform: rotateY(180deg) translateZ(55px)
+            }
+
+            .cube i:nth-child(4) {
+                transform: rotateY(-90deg) translateZ(55px)
+            }
+
+            .cube i:nth-child(5) {
+                transform: rotateX(90deg) translateZ(55px)
+            }
+
+            .cube i:nth-child(6) {
+                transform: rotateX(-90deg) translateZ(55px)
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotateX(360deg) rotateY(360deg)
+                }
+            }
+
+            .lootinfo {
+                max-width: 420px
+            }
+
+            #code {
+                font-family: Orbitron, sans-serif;
+                font-size: 24px;
+                color: var(--b);
+                min-height: 36px
+            }
+
+            aside {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100%;
+                width: min(380px, 100%);
+                background: #120f2a;
+                border-left: 1px solid var(--line);
+                z-index: 20;
+                transform: translateX(105%);
+                transition: transform .35s cubic-bezier(.2, .9, .3, 1);
+                display: flex;
+                flex-direction: column;
+                padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px))
+            }
+
+            aside.open {
+                transform: none
+            }
+
+            #items {
+                flex: 1;
+                overflow: auto;
+                margin: 14px 0
+            }
+
+            .it {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .it span:first-child {
+                font-size: 30px
+            }
+
+            .it div {
+                flex: 1
+            }
+
+            .q button {
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                border: 1px solid var(--line);
+                background: none
+            }
+
+            .empty {
+                color: var(--mut)
+            }
+
+            .tot {
+                display: flex;
+                justify-content: space-between;
+                font-size: 20px;
+                margin-bottom: 12px
+            }
+
+            .toast {
+                position: fixed;
+                left: 50%;
+                bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+                transform: translate(-50%, 120px);
+                background: var(--card);
+                border: 1px solid var(--a);
+                padding: 12px 22px;
+                border-radius: 12px;
+                z-index: 30;
+                transition: transform .3s
+            }
+
+            .toast.show {
+                transform: translate(-50%, 0)
+            }
+
+            .conf {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                font-size: 26px;
+                pointer-events: none;
+                z-index: 40;
+                animation: pop 1.3s ease-out forwards
+            }
+
+            @keyframes pop {
+                to {
+                    transform: translate(var(--x), var(--y)) rotate(var(--r));
+                    opacity: 0
+                }
+            }
+
+            footer {
+                padding: 40px 5vw 50px;
+                color: var(--mut);
+                border-top: 1px solid var(--line);
+                background: rgba(10, 8, 24, .8)
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: .7s
+            }
+
+            .reveal.in {
+                opacity: 1;
+                transform: none
+            }
+
+            @media (prefers-reduced-motion:reduce) {
+                * {
+                    animation: none !important;
+                    transition: none !important
+                }
+
+                .reveal {
+                    opacity: 1;
+                    transform: none
+                }
+
+                #splash i {
+                    width: 100%
+                }
+            }
+
+            .page:not(.on) {
+                display: none
+            }
+
+            .cvw {
+                display: block;
+                position: relative
+            }
+
+            .cvi {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover
+            }
+
+            .heart {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                z-index: 3;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                border: 1px solid var(--line);
+                background: rgba(10, 8, 24, .6);
+                font-size: 18px;
+                color: #fff
+            }
+
+            .heart.on {
+                color: var(--b);
+                border-color: var(--b)
+            }
+
+            .det.two {
+                grid-template-columns: 1fr 1fr
+            }
+
+            #auth {
+                display: flex;
+                gap: 12px;
+                align-items: center
+            }
+
+            .lo {
+                background: none;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                padding: 4px 12px
+            }
+
+            .err {
+                color: #ff6b8b;
+                min-height: 1.2em;
+                margin: 0 0 10px
+            }
+
+            .stage {
+                position: relative;
+                display: grid;
+                place-items: center;
+                width: 260px;
+                height: 260px
+            }
+
+            .stage .scene {
+                position: relative
+            }
+
+            .ring {
+                position: absolute;
+                inset: 20px;
+                border-radius: 50%;
+                background: conic-gradient(var(--a), var(--c), var(--b), var(--a));
+                filter: blur(30px);
+                opacity: .5;
+                animation: rot 8s linear infinite
+            }
+
+            @keyframes rot {
+                to {
+                    transform: rotate(360deg)
+                }
+            }
+
+            .steps,
+            .tiers {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 18px;
+                margin-bottom: 10px
+            }
+
+            .steps>div,
+            .tier {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 18px
+            }
+
+            .steps h4 {
+                margin: 0 0 6px;
+                font-size: 19px
+            }
+
+            .steps .sub {
+                margin: 0
+            }
+
+            .steps b {
+                display: inline-grid;
+                place-items: center;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: var(--c);
+                margin-bottom: 8px
+            }
+
+            .tier {
+                border-top: 4px solid var(--t);
+                color: var(--mut);
+                transition: transform .25s, box-shadow .35s
+            }
+
+            .tier.hit {
+                transform: translateY(-6px) scale(1.03);
+                box-shadow: 0 0 36px var(--t);
+                color: var(--tx)
+            }
+
+            .tier strong {
+                display: block;
+                font-family: Orbitron, sans-serif;
+                font-size: 26px;
+                color: var(--tx)
+            }
+
+            .lh {
+                margin: 46px 0 14px;
+                font-size: 24px
+            }
+
+            #wins {
+                color: var(--mut);
+                padding-left: 20px
+            }
+
+            #splash {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                display: grid;
+                place-items: center;
+                background: radial-gradient(circle at 50% 40%, #1b1442, var(--bg) 70%);
+                transition: opacity .5s, visibility .5s
+            }
+
+            #splash.done {
+                opacity: 0;
+                visibility: hidden
+            }
+
+            .sbox {
+                display: grid;
+                justify-items: center;
+                gap: 18px
+            }
+
+            .sbox .logo {
+                font-size: 26px
+            }
+
+            #splash p {
+                color: var(--mut);
+                margin: 0
+            }
+
+            .orb {
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: conic-gradient(var(--a), var(--c), var(--b), var(--a));
+                -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+                mask: radial-gradient(circle, transparent 52%, #000 54%);
+                animation: rot 1s linear infinite
+            }
+
+            .bar {
+                width: min(280px, 70vw);
+                height: 4px;
+                border-radius: 4px;
+                background: rgba(255, 255, 255, .12);
+                overflow: hidden
+            }
+
+            .bar i {
+                display: block;
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, var(--a), var(--b));
+                animation: load 1.7s ease-out forwards
+            }
+
+            @keyframes load {
+                to {
+                    width: 100%
+                }
+            }
+
+            body.locked header,
+            body.locked footer,
+            body.locked aside {
+                display: none
+            }
+
+            body.locked::before {
+                display: none
+            }
+
+            #login {
+                padding: 0
+            }
+
+            .auth {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1.1fr 1fr
+            }
+
+            .brandpane {
+                padding: 8vh 6vw;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 18px;
+                background: linear-gradient(160deg, rgba(138, 92, 255, .25), rgba(10, 8, 24, .15))
+            }
+
+            .brandpane h1 {
+                font-size: clamp(30px, 4.2vw, 56px);
+                line-height: 1.1
+            }
+
+            .brandpane p {
+                color: var(--mut);
+                font-size: 20px;
+                max-width: 460px;
+                margin: 0
+            }
+
+            .brandpane ul {
+                list-style: none;
+                padding: 0;
+                margin: 14px 0 0;
+                display: grid;
+                gap: 14px
+            }
+
+            .brandpane li {
+                border-left: 3px solid var(--a);
+                padding-left: 14px
+            }
+
+            .brandpane li b {
+                display: block
+            }
+
+            .brandpane li span {
+                color: var(--mut)
+            }
+
+            .authcard {
+                align-self: center;
+                justify-self: center;
+                width: min(440px, 92%);
+                margin: 40px 0;
+                background: rgba(22, 18, 50, .8);
+                backdrop-filter: blur(16px);
+                border: 1px solid var(--line);
+                border-radius: 22px;
+                padding: 30px;
+                box-shadow: 0 30px 80px rgba(0, 0, 0, .5)
+            }
+
+            .tabs {
+                display: flex;
+                gap: 6px;
+                background: rgba(255, 255, 255, .06);
+                border-radius: 12px;
+                padding: 4px;
+                margin-bottom: 20px
+            }
+
+            .tabs button {
+                flex: 1;
+                background: none;
+                border: 0;
+                border-radius: 9px;
+                padding: 8px;
+                font-weight: 600;
+                color: var(--mut)
+            }
+
+            .tabs button.on {
+                background: var(--c);
+                color: #fff
+            }
+
+            .authcard h2 {
+                font-size: 24px
+            }
+
+            .authcard .sub {
+                margin: 4px 0 18px
+            }
+
+            .note {
+                color: var(--a);
+                background: rgba(39, 232, 255, .08);
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                padding: 8px 12px;
+                margin: 0 0 16px;
+                font-size: 16px
+            }
+
+            .note:empty {
+                display: none
+            }
+
+            .pw {
+                position: relative
+            }
+
+            .pw input {
+                padding-right: 64px
+            }
+
+            .eye {
+                position: absolute;
+                right: 8px;
+                top: 9px;
+                background: none;
+                border: 0;
+                color: var(--a);
+                font-size: 15px
+            }
+
+            .btn.wide {
+                width: 100%;
+                text-align: center
+            }
+
+            .btn:disabled {
+                opacity: .65;
+                cursor: wait
+            }
+
+            .spin {
+                display: inline-block;
+                width: 16px;
+                height: 16px;
+                border: 2px solid #fff6;
+                border-top-color: #fff;
+                border-radius: 50%;
+                animation: rot .7s linear infinite;
+                vertical-align: -3px;
+                margin-right: 8px
+            }
+
+            @media (max-width:820px) {
+                .auth {
+                    grid-template-columns: 1fr
+                }
+
+                .brandpane {
+                    padding: 40px 6vw 0
+                }
+
+                .brandpane ul {
+                    display: none
+                }
+            }
+
+            .f label {
+                display: block;
+                color: var(--mut)
+            }
+
+            .f input,
+            .f textarea {
+                width: 100%;
+                background: var(--card);
+                border: 1px solid var(--line);
+                color: var(--tx);
+                border-radius: 10px;
+                padding: 10px;
+                font: inherit;
+                margin: 4px 0 16px
+            }
+
+            .cv {
+                display: block;
+                width: 100%;
+                height: auto
+            }
+
+            .card .cov {
+                display: block;
+                transform: translateZ(30px)
+            }
+
+            .card h3 a {
+                color: inherit;
+                text-decoration: none
+            }
+
+            .card h3 a:hover {
+                color: var(--a)
+            }
+
+            nav a.cur {
+                color: var(--a);
+                border-bottom: 2px solid var(--a)
+            }
+
+            .det {
+                display: grid;
+                grid-template-columns: minmax(220px, 340px) 1fr;
+                gap: 40px;
+                align-items: start
+            }
+
+            .dc {
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(138, 92, 255, .4);
+                transform: perspective(900px) rotateY(-8deg);
+                transition: transform .4s
+            }
+
+            .dc:hover {
+                transform: none
+            }
+
+            .det ul {
+                color: var(--mut);
+                padding-left: 20px
+            }
+
+            .det .price b {
+                font-size: 34px
+            }
+
+            .faq details {
+                border-bottom: 1px solid var(--line);
+                padding: 12px 0
+            }
+
+            .faq summary {
+                cursor: pointer;
+                font-weight: 600
+            }
+
+            @media (max-width:640px) {
+                nav {
+                    gap: 12px;
+                    font-size: 16px
+                }
+
+                header {
+                    flex-wrap: wrap;
+                    gap: 8px
+                }
+
+                .stats {
+                    gap: 20px
+                }
+
+                .btn.alt {
+                    margin: 12px 0 0
+                }
+
+                .det,
+                .det.two {
+                    grid-template-columns: 1fr
+                }
+            }
+        </style>
+    </head>
+
+    <body class="locked">
+        <div id="splash" role="status" aria-live="polite">
+            <div class="sbox">
+                <div class="orb"></div><span class="logo">NEXUS PLAY</span>
+                <div class="bar"><i></i></div>
+                <p id="spmsg">Loading your store…</p>
+            </div>
+        </div>
+        <canvas id="bg"></canvas>
+        <div id="glow"></div>
+        <header>
+            <span class="logo">NEXUS PLAY</span>
+            <nav><a href="#home">Home</a><a href="#store">Store</a><a href="#deals">Deals</a><a
+                    href="#wishlist">Wishlist</a><a href="#loot">Loot</a><span id="auth"></span><button class="cartbtn"
+                    id="cartbtn" aria-label="Open cart">Cart <b id="cnt">0</b></button></nav>
+        </header>
+        <main>
+            <div class="hero page on" data-p="home">
+                <h1 data-t="Play harder. Pay less."><span>Play harder. Pay less.</span></h1>
+                <p>Instant keys for the best action, racing and RPG games. Grab a deal, spin the loot box, and start playing
+                    in minutes.</p>
+                <div><a class="btn" href="#store">Shop games</a><a class="btn alt" href="#loot">Open the loot box</a></div>
+                <div class="stats">
+                    <div><b>12</b>hot titles</div>
+                    <div><b>-64%</b>top discount</div>
+                    <div><b>24/7</b>instant keys</div>
+                </div>
+            </div>
+            <section class="page" data-p="home">
+                <h2>Featured games</h2>
+                <p class="sub">Hand-picked deals this week.</p>
+                <div class="grid" id="featgrid"></div>
+                <p style="margin-top:26px"><a class="btn" href="#store">See all games</a></p>
+            </section>
+            <section id="games" class="page" data-p="store">
+                <div class="flash reveal">
+                    <div>
+                        <h2>Flash sale</h2>
+                        <p class="sub" style="margin:0">Prices drop back to normal when the timer ends.</p>
+                    </div><strong id="timer">--:--:--</strong>
+                </div>
+                <div class="filters" id="filters"></div>
+                <div class="grid" id="grid"></div>
+            </section>
+            <section id="loot" class="page reveal" data-p="loot">
+                <h2>Mystery loot box</h2>
+                <p class="sub" style="max-width:640px">Spin the cube to win a discount code. The prize is applied to your
+                    whole cart straight away, so open a box before you check out.</p>
+                <div class="loot">
+                    <div class="stage">
+                        <div class="ring"></div><button class="scene" id="box" aria-label="Open loot box">
+                            <div class="cube" id="cube"><i>🎮</i><i>⚔️</i><i>🚀</i><i>🏎️</i><i>🐉</i><i>👾</i></div>
+                        </button>
+                    </div>
+                    <div class="lootinfo">
+                        <div id="code">Tap the cube to open it</div>
+                        <p class="sub" id="lootmsg">You haven’t opened a box yet.</p><button class="btn" id="open2">Open the
+                            box</button>
+                        <p class="sub">Boxes opened this visit: <b id="spins">0</b></p>
+                    </div>
+                </div>
+                <h3 class="lh">How it works</h3>
+                <div class="steps">
+                    <div><b>1</b>
+                        <h4>Open a box</h4>
+                        <p class="sub">Tap the cube or the button. It spins for a moment while your prize is chosen.</p>
+                    </div>
+                    <div><b>2</b>
+                        <h4>Win a discount</h4>
+                        <p class="sub">Every box wins one of four tiers, and each tier is equally likely.</p>
+                    </div>
+                    <div><b>3</b>
+                        <h4>Save at checkout</h4>
+                        <p class="sub">The discount comes off your whole cart total. Check the cart to see your new price.
+                        </p>
+                    </div>
+                </div>
+                <h3 class="lh">Prize tiers</h3>
+                <div class="tiers">
+                    <div class="tier" data-d="10" style="--t:#cd7f32"><strong>10% off</strong>Bronze. A solid saving on any
+                        game.</div>
+                    <div class="tier" data-d="15" style="--t:#c9d6df"><strong>15% off</strong>Silver. Great for a mid-priced
+                        pick.</div>
+                    <div class="tier" data-d="20" style="--t:#ffd23f"><strong>20% off</strong>Gold. Perfect for a big new
+                        release.</div>
+                    <div class="tier" data-d="25" style="--t:#ff3fd8"><strong>25% off</strong>Legendary. The best prize in
+                        the box.</div>
+                </div>
+                <h3 class="lh">Your wins</h3>
+                <ul id="wins">
+                    <li>No wins yet. Your results will show here.</li>
+                </ul>
+                <h3 class="lh">Good to know</h3>
+                <div class="faq" style="max-width:640px">
+                    <details>
+                        <summary>Can I open more than one box?</summary>
+                        <p>Yes. Open as many as you like. Your newest prize replaces the old one, so keep going only if you
+                            want a better tier.</p>
+                    </details>
+                    <details>
+                        <summary>Does the discount stack with sale prices?</summary>
+                        <p>Yes. The loot discount is taken off the sale price of everything in your cart.</p>
+                    </details>
+                    <details>
+                        <summary>When does the discount reset?</summary>
+                        <p>It lasts until you refresh the page or finish your order.</p>
+                    </details>
+                </div>
+            </section>
+            <section class="page" data-p="game" id="game"></section>
+            <section class="page" data-p="login" id="login">
+                <div class="auth">
+                    <div class="brandpane">
+                        <span class="logo">NEXUS PLAY</span>
+                        <h1>Your next game starts here.</h1>
+                        <p>Log in to shop 12 top titles, save your wishlist and keep every order in one place.</p>
+                        <ul>
+                            <li><b>Instant keys</b><span>Delivered the moment you check out.</span></li>
+                            <li><b>Secure accounts</b><span>Passwords are hashed before they reach the database.</span></li>
+                            <li><b>Loot box rewards</b><span>Win up to 25% off every time you play.</span></li>
+                        </ul>
+                    </div>
+                    <div class="authcard">
+                        <div class="tabs" role="tablist"><button role="tab" id="tab1" class="on" onclick="tab(1)">Log
+                                in</button><button role="tab" id="tab2" onclick="tab(2)">Sign up</button></div>
+                        <p class="note" id="demonote"></p>
+                        <div id="pane1" class="f">
+                            <h2>Welcome back</h2>
+                            <p class="sub">Log in to continue to the store.</p>
+                            <label for="le">Email</label><input id="le" type="email" autocomplete="email">
+                            <label for="lp">Password</label>
+                            <div class="pw"><input id="lp" type="password" autocomplete="current-password"><button
+                                    type="button" class="eye" onclick="eye('lp',this)">Show</button></div>
+                            <p class="err" id="lerr" role="alert"></p><button class="btn wide" id="lbtn"
+                                onclick="doLogin()">Log in</button>
+                        </div>
+                        <div id="pane2" class="f" hidden>
+                            <h2>Create your account</h2>
+                            <p class="sub">It takes less than a minute.</p>
+                            <label for="sn">Full name</label><input id="sn" autocomplete="name">
+                            <label for="se">Email</label><input id="se" type="email" autocomplete="email">
+                            <label for="sp">Password (at least 6 characters)</label>
+                            <div class="pw"><input id="sp" type="password" autocomplete="new-password"><button type="button"
+                                    class="eye" onclick="eye('sp',this)">Show</button></div>
+                            <p class="err" id="serr" role="alert"></p><button class="btn wide" id="sbtn"
+                                onclick="doSignup()">Create account</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="page" data-p="account">
+                <h2>My account</h2>
+                <div id="acct"></div>
+            </section>
+            <section class="page" data-p="deals">
+                <h2>Hot deals</h2>
+                <p class="sub">Biggest discounts first.</p>
+                <div class="grid" id="dealgrid"></div>
+            </section>
+            <section class="page" data-p="wishlist">
+                <h2>Your wishlist</h2>
+                <p class="sub">Tap the heart on any game to save it here.</p>
+                <div class="grid" id="wishgrid"></div>
+            </section>
+            <section class="page" data-p="checkout">
+                <h2>Checkout</h2>
+                <p class="sub">Payment is turned off in this demo, so no card details are needed.</p>
+                <div class="det two">
+                    <div id="sum"></div>
+                    <div class="f"><label for="nm">Full name</label><input id="nm" autocomplete="name"><label for="em">Email
+                            for your keys</label><input id="em" type="email" autocomplete="email"><button class="btn"
+                            onclick="placeOrder()">Place order</button></div>
+                </div>
+            </section>
+            <section class="page" data-p="support">
+                <h2>Support</h2>
+                <p class="sub">Questions about an order or a key? Send us a message. Common answers are on the <a
+                        href="#about" style="color:var(--a)">About page</a>.</p>
+                <div class="f" style="max-width:520px"><label for="sm">Your message</label><textarea id="sm"
+                        rows="5"></textarea><button class="btn" onclick="sendMsg()">Send message</button></div>
+            </section>
+            <section class="page" data-p="about">
+                <h2>About Nexus Play</h2>
+                <p class="sub" style="max-width:560px">We’re a small team of players who wanted a store with fair prices,
+                    instant keys and no clutter.</p>
+                <div class="faq" style="max-width:640px">
+                    <details>
+                        <summary>How do I get my game?</summary>
+                        <p>Your key appears right after checkout. Redeem it in your game launcher.</p>
+                    </details>
+                    <details>
+                        <summary>Can I get a refund?</summary>
+                        <p>Yes. If you have played less than two hours, contact support within 14 days.</p>
+                    </details>
+                    <details>
+                        <summary>How does the loot box work?</summary>
+                        <p>Open it once on the Loot page. The discount applies to your whole cart.</p>
+                    </details>
+                    <details>
+                        <summary>How can I contact support?</summary>
+                        <p>Email help@nexusplay.example and we reply within a day.</p>
+                    </details>
+                </div>
+            </section>
+        </main>
+        <footer><a href="#about" style="color:var(--a)">About</a> · <a href="#support"
+                style="color:var(--a)">Support</a><br>© 2026 Nexus Play. Demo store: game titles belong to their publishers,
+            and prices and ratings are sample data. Cover art is original. No real payments are taken.</footer>
+        <aside id="drawer" aria-label="Shopping cart">
+            <div class="row">
+                <h2 style="font-size:22px">Your cart</h2><button id="close" class="add"
+                    style="background:none;border:1px solid var(--line)">Close</button>
+            </div>
+            <div id="items"></div>
+            <div class="tot"><span>Total</span><b id="total">$0.00</b></div>
+            <button class="btn" id="buy">Go to checkout</button>
+        </aside>
+        <div class="toast" id="toast"></div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script>
+            const G = [
+                { id: 1, n: "Grand Theft Auto VI", s: "GRAND THEFT|AUTO VI", g: "Action", p: 69.99, o: 79.99, r: 4.9, e: "🌴", c: ["#ff5fa2", "#ff9f1c"], img: "img.png" },
+                { id: 2, n: "Red Dead Redemption 2", s: "RED DEAD|REDEMPTION 2", g: "Action", p: 39.99, o: 59.99, r: 4.9, e: "🤠", c: ["#ff8a3f", "#6b1d1d"], img: "img_1.png" },
+                { id: 3, n: "Cyberpunk 2077", s: "CYBERPUNK|2077", g: "RPG", p: 29.99, o: 59.99, r: 4.6, e: "🌃", c: ["#f5e50a", "#ff2bd6"], img: "img_2.png" },
+                { id: 4, n: "The Witcher 3: Wild Hunt", s: "THE WITCHER 3|WILD HUNT", g: "RPG", p: 19.99, o: 39.99, r: 4.9, e: "🐺", c: ["#c9d6df", "#2a3d66"], img: "img_3.png" },
+                { id: 5, n: "Elden Ring", s: "ELDEN|RING", g: "RPG", p: 49.99, o: 59.99, r: 4.8, e: "🗡️", c: ["#ffd23f", "#3b2a14"], img: "img_4.png" },
+                { id: 6, n: "God of War Ragnarök", s: "GOD OF WAR|RAGNARÖK", g: "Action", p: 49.99, o: 59.99, r: 4.8, e: "🪓", c: ["#6ee7ff", "#1b2a49"], img: "img_5.png" },
+                { id: 7, n: "Forza Horizon 5", s: "FORZA|HORIZON 5", g: "Racing", p: 34.99, o: 59.99, r: 4.7, e: "🏎️", c: ["#27e8ff", "#ff7a18"], img: "img_6.png" },
+                { id: 8, n: "Resident Evil 4", s: "RESIDENT|EVIL 4", g: "Horror", p: 29.99, o: 39.99, r: 4.7, e: "🧟", c: ["#ff3f3f", "#1a0a0a"], img: "img_7.png" },
+                { id: 9, n: "Baldur’s Gate 3", s: "BALDUR’S|GATE 3", g: "RPG", p: 44.99, o: 59.99, r: 4.9, e: "🎲", c: ["#c084fc", "#7f1d1d"], img: "img_8.png" },
+                { id: 10, n: "Civilization VII", s: "CIVILIZATION|VII", g: "Strategy", p: 39.99, o: 69.99, r: 4.2, e: "🏛️", c: ["#3fffb0", "#0b5ed7"], img: "img_9.png" },
+                { id: 11, n: "Black Myth: Wukong", s: "BLACK MYTH|WUKONG", g: "Action", p: 44.99, o: 59.99, r: 4.7, e: "🐒", c: ["#ffb347", "#2b1d0e"], img: "img_10.png" },
+                { id: 12, n: "Need for Speed Unbound", s: "NEED FOR SPEED|UNBOUND", g: "Racing", p: 24.99, o: 69.99, r: 4.1, e: "🚗", c: ["#ff3fd8", "#27e8ff"], img: "img_11.png" }
+            ];
+            const $ = s => document.querySelector(s);
+            let cart = {}, disc = 0, genre = "All", wish = new Set(), uid = 0;
+            const money = n => "$" + n.toFixed(2);
+
+            function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 2200) }
+
+            function renderFilters() {
+                $("#filters").innerHTML = ["All", "Action", "RPG", "Racing", "Strategy", "Horror"].map(g => `<button class="${g === genre ? "on" : ""}" data-g="${g}">${g}</button>`).join("");
+            }
+            function renderGrid() { fill("#grid", G.filter(x => genre === "All" || x.g === genre)) }
+            const cardH = x => `
+    <article class="card">
+        <button class="heart ${wish.has(x.id) ? "on" : ""}" data-w="${x.id}" aria-label="Save to wishlist">${wish.has(x.id) ? "♥" : "♡"}</button><a class="cov" href="#game-${x.id}" aria-label="${x.n} details">${cover(x)}</a>
+        <div class="body"><h3><a href="#game-${x.id}">${x.n}</a></h3>
+        <div class="meta"><span>${x.g}</span><span>★ ${x.r}</span></div>
+        <div class="row"><div class="price"><b>${money(x.p)}</b><s>${money(x.o)}</s></div><button class="add" data-id="${x.id}">Add</button></div>
+        </div>
+    </article>`;
+            function fill(sel, list) { $(sel).innerHTML = list.length ? list.map(cardH).join("") : '<p class="empty">Nothing here yet.</p>'; bindTilt() }
+            function renderCart() {
+                const ids = Object.keys(cart); let sum = 0, n = 0;
+                $("#items").innerHTML = ids.length ? ids.map(id => {
+                    const x = G.find(g => g.id == id), q = cart[id]; sum += x.p * q; n += q;
+                    return `<div class="it"><span>${x.e}</span><div><b>${x.n}</b><br>${money(x.p)}</div><span class="q"><button data-m="${id}" aria-label="Remove one">−</button> ${q} <button data-pl="${id}" aria-label="Add one">+</button></span></div>`
+                }).join("") : '<p class="empty">Your cart is empty. Add a game to get started.</p>';
+                const off = sum * disc;
+                $("#total").textContent = money(sum - off) + (disc ? ` (−${Math.round(disc * 100)}%)` : "");
+                $("#cnt").textContent = n;
+            }
+            document.addEventListener("click", e => {
+                const t = e.target;
+                if (t.dataset.w) { const i = +t.dataset.w; wish.has(i) ? wish.delete(i) : wish.add(i); document.querySelectorAll('[data-w="' + i + '"]').forEach(b => { b.textContent = wish.has(i) ? "♥" : "♡"; b.classList.toggle("on", wish.has(i)) }); if (location.hash === "#wishlist") fill("#wishgrid", G.filter(g => wish.has(g.id))); toast(wish.has(i) ? "Saved to wishlist" : "Removed from wishlist") }
+                if (t.dataset.g) { genre = t.dataset.g; renderFilters(); renderGrid(); bindTilt() }
+                if (t.classList.contains("add") && t.dataset.id) { cart[t.dataset.id] = (cart[t.dataset.id] || 0) + 1; renderCart(); toast("Added to cart") }
+                if (t.dataset.pl) { cart[t.dataset.pl]++; renderCart() }
+                if (t.dataset.m) { if (--cart[t.dataset.m] <= 0) delete cart[t.dataset.m]; renderCart() }
+            });
+            $("#cartbtn").onclick = () => $("#drawer").classList.add("open");
+            $("#close").onclick = () => $("#drawer").classList.remove("open");
+            $("#buy").onclick = () => {
+                if (!Object.keys(cart).length) { toast("Add a game before you buy"); return }
+                $("#drawer").classList.remove("open"); location.hash = "#checkout"
+            };
+            function confetti() {
+                const em = ["🎮", "⭐", "💥", "✨", "🏆", "👾"];
+                for (let i = 0; i < 34; i++) {
+                    const s = document.createElement("span"); s.className = "conf"; s.textContent = em[i % 6];
+                    s.style.setProperty("--x", (Math.random() * 90 - 45) + "vw"); s.style.setProperty("--y", (Math.random() * 80 - 50) + "vh"); s.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+                    document.body.appendChild(s); setTimeout(() => s.remove(), 1400)
+                }
+            }
+            /* loot box */
+            let busy = false, spins = 0; const TIER = { 10: "Bronze", 15: "Silver", 20: "Gold", 25: "Legendary" }, wins = [];
+            function openBox() {
+                if (busy) return; busy = true; spins++;
+                const c = $("#cube"); c.classList.add("fast"); $("#code").textContent = "Opening…"; $("#open2").disabled = true;
+                setTimeout(() => {
+                    c.classList.remove("fast"); const p = [10, 15, 20, 25][Math.floor(Math.random() * 4)]; disc = p / 100;
+                    $("#code").textContent = "LOOT" + p + " unlocked: " + p + "% off";
+                    $("#lootmsg").textContent = "Your " + TIER[p] + " discount is active on your cart.";
+                    $("#spins").textContent = spins; wins.unshift(TIER[p] + ": " + p + "% off");
+                    $("#wins").innerHTML = wins.slice(0, 6).map(w => "<li>" + w + "</li>").join("");
+                    document.querySelectorAll(".tier").forEach(t => t.classList.toggle("hit", +t.dataset.d === p));
+                    confetti(); renderCart(); toast("You won " + p + "% off your cart!"); $("#open2").disabled = false; busy = false
+                }, 1800)
+            }
+            $("#box").onclick = openBox; $("#open2").onclick = openBox;
+            /* timer */
+            const end = Date.now() + 8 * 3600e3;
+            setInterval(() => { let s = Math.max(0, Math.floor((end - Date.now()) / 1000)); const f = v => String(v).padStart(2, "0"); $("#timer").textContent = f(s / 3600 | 0) + ":" + f(s % 3600 / 60 | 0) + ":" + f(s % 60) }, 1000);
+            /* card tilt */
+            function bindTilt() {
+                document.querySelectorAll(".card").forEach(el => {
+                    el.onpointermove = e => {
+                        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                        el.style.setProperty("--ry", ((x - .5) * 20) + "deg"); el.style.setProperty("--rx", (-(y - .5) * 20) + "deg"); el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%")
+                    };
+                    el.onpointerleave = () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg") };
+                });
+            }
+            /* reveal */
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .15 });
+            document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+            function cover(x) {
+                const [a, b] = x.c, L = x.s.split("|"), k = x.id + "_" + (++uid);
+                const art = {
+                    Racing: `<circle cx="226" cy="105" r="47" fill="url(#sun${k})"/><path d="M0 176L48 119l36 30 55-79 47 67 47-49 67 72v83H0Z" fill="#211d37"/><path d="M0 207l67-47 41 30 58-62 61 71 38-27 35 20v70H0Z" fill="#342b3b"/><path d="M0 264Q115 216 300 260v140H0Z" fill="#17212c"/><path d="M150 225L97 400h106L150 225Z" fill="#59616a"/><path d="M150 253l-5 24m-8 39-12 25m-13 34-10 26m42-100 10 34m14 15 13 27" stroke="#f8d992" stroke-width="4" opacity=".8"/><path d="M76 286l12-18 39-7 27 9 17 20-9 12H79Z" fill="#d33c41"/><path d="M111 264l13-16 24 2 17 19Z" fill="#a9d8df"/><path d="M87 286h82" stroke="#ffb5a2" stroke-width="3"/><circle cx="100" cy="300" r="8" fill="#11151b" stroke="#d7dbe0" stroke-width="3"/><circle cx="153" cy="300" r="8" fill="#11151b" stroke="#d7dbe0" stroke-width="3"/>`,
+                    Action: `<circle cx="220" cy="92" r="57" fill="url(#sun${k})"/><path d="M0 173Q65 144 128 177t172 0v92H0Z" fill="#314c52"/><path d="M0 197h300v99H0Z" fill="#275b68"/><path d="M0 214q75-16 150 0t150 0M0 241q75-16 150 0t150 0" fill="none" stroke="#9cd0c1" stroke-width="2" opacity=".5"/><path d="M0 280q86-27 164 0t136-4v124H0Z" fill="#19383d"/><path d="M27 0h8l-9 158 24 22-38-2 24-20ZM20 78Q-4 63 3 48q17 8 24 25Q13 35 28 20q10 20 7 47Q47 39 63 34q2 20-27 48" fill="#101c22"/><path d="M279 0h7l-4 161 18 17-34 2 16-20ZM273 84q-22-17-12-29 17 10 19 29-8-39 9-51 9 21 3 48 13-27 29-29 0 21-27 39" fill="#101c22"/><path d="M80 167h42v40H80Zm49-24h52v63h-52Zm61 18h36v43h-36Z" fill="#1e2932"/><g fill="#e1a95e" opacity=".8"><path d="M88 176h7v10h-7zm18 0h7v10h-7zm-18 17h7v8h-7zm59-20h8v11h-8zm19 0h8v11h-8zm-19 20h8v10h-8zm61-21h7v10h-7z"/></g>`,
+                    RPG: `<circle cx="221" cy="89" r="42" fill="#d8d2bd" opacity=".9"/><path d="M0 184L45 125l28 37 53-89 45 69 37-45 92 94v86H0Z" fill="#43505d"/><path d="M0 205l64-47 37 35 50-42 45 45 46-37 58 47v86H0Z" fill="#293746"/><path d="M0 259Q91 219 153 255t147-4v149H0Z" fill="#17252c"/><path d="M189 236v-73l29-30 30 30v83m-50-59h41m-41 22h41m-29-45v79" fill="#111c24" stroke="#7e8d8a" stroke-width="3"/><path d="M199 181h8v11h-8zm20 0h8v11h-8z" fill="#f3bd70"/><path d="M38 252l15-36 15 36m-25-10h20M95 267l17-46 17 46m-29-13h24" stroke="#85908a" stroke-width="3" fill="none"/>`,
+                    Strategy: `<circle cx="222" cy="91" r="40" fill="url(#sun${k})"/><path d="M0 175Q74 130 151 173t149-1v228H0Z" fill="#607754"/><path d="M0 223Q91 176 174 224t126-5v181H0Z" fill="#435f4b"/><path d="M0 267Q81 225 156 269t144-4v135H0Z" fill="#334d41"/><path d="M0 298Q83 257 145 295t155-3" fill="none" stroke="#c8ad75" stroke-width="13"/><path d="M88 217v-53l17-18 18 18v53m-40-27h62m-54-25h46m-32-37v-19h15v19m43 111v-67l25-25 25 25v67m-51-41h53m-44-24h35m-21-26v-21h15v21" fill="#7b7561" stroke="#c4b58a" stroke-width="3"/><path d="M103 178h8v12h-8zm63 14h8v12h-8zm25 0h8v12h-8z" fill="#f1ca7a"/><path d="M20 313l34-17 35 17-35 18Z" fill="#80915c" opacity=".8"/><path d="M212 308l39-19 38 19-38 20Z" fill="#788957" opacity=".8"/>`,
+                    Horror: `<circle cx="220" cy="88" r="43" fill="#aebbc4" opacity=".7"/><path d="M0 178Q69 146 140 179t160-4v99H0Z" fill="#343a3b"/><path d="M0 210q57-28 116 0t112 0 72 0v190H0Z" fill="#192426"/><path d="M0 245q60-22 115 0t110 0 75 0" fill="none" stroke="#879093" stroke-width="11" opacity=".28"/><path d="M88 255v-76l41-39 43 39v76m-93-68h101m-92 0v67m83-67v67" fill="#11191b" stroke="#667172" stroke-width="4"/><path d="M103 188h17v24h-17zm38 0h17v24h-17z" fill="#ce9e5e" opacity=".78"/><path d="M20 0h12l-8 119 27 45-36-13 16-38Zm242 0h11l-8 105 27 46-37-15 18-34ZM52 0h8L49 91l19 35-30-10 17-30Zm184 0h8l-10 94 18 36-29-13 18-29Z" fill="#101719"/><path d="M31 130q-21-22-17-45 19 15 20 36 7-30 28-38 2 25-18 45m195-30q-22-19-18-43 18 13 21 34 8-29 29-35 1 24-19 41" fill="#11191b"/>`
+                }[x.g];
+                const fs = s => Math.min(34, Math.floor(270 / (s.length * .82)));
+                const t = (y, s, tx) => `<text x="150" y="${y}" text-anchor="middle" font-family="Orbitron,Impact,sans-serif" font-weight="900" font-size="${s}" fill="#fff">${tx}</text>`;
+                return `<span class="cvw"><svg class="cv" viewBox="0 0 300 400" role="img" aria-label="${x.n} cover"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}"/><stop offset=".58" stop-color="${a}" stop-opacity=".72"/><stop offset="1" stop-color="#10121b"/></linearGradient><radialGradient id="sun${k}"><stop stop-color="#fff5c4"/><stop offset=".3" stop-color="${a}"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient><filter id="grain${k}"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="${x.id}"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .11 0"/></filter></defs><rect width="300" height="400" fill="url(#g${k})"/>${art}<rect width="300" height="400" filter="url(#grain${k})" opacity=".2" pointer-events="none"/><path d="M0 278Q82 252 150 276t150 0v124H0Z" fill="#090d13" opacity=".76"/>${t(316, fs(L[0]), L[0])}${t(350, fs(L[1]), L[1])}<text x="150" y="385" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="14" letter-spacing="5" fill="${a}">${x.g.toUpperCase()}</text></svg><img class="cvi" src="images/${x.img}" alt="${x.n} cover" onerror="this.remove()"></span>`;
+            }
+            const D = { Racing: "Slide through neon cities in cars you can tune, with online races every night.", Action: "Fast fights, big bosses and co-op raids that never slow down.", RPG: "Build your hero, explore a huge world and choose how the story ends.", Strategy: "Plan your fleet, grow your base and outsmart rivals across the galaxy.", Horror: "Explore dark corridors alone and solve puzzles before the lights go out." };
+            function add(id, open) { cart[id] = (cart[id] || 0) + 1; renderCart(); if (open) $("#drawer").classList.add("open"); else toast("Added to cart") }
+            function renderGame(id) {
+                const x = G.find(g => g.id === id) || G[0];
+                $("#game").innerHTML = `<div class="det"><div class="dc">${cover(x)}</div><div><a href="#store">Back to store</a><h2 style="margin-top:14px">${x.n}</h2><p class="sub">${x.g} game, rated ★ ${x.r}</p><p>${D[x.g]}</p><ul><li>Instant key delivery</li><li>Free updates and online play</li><li>Save ${Math.round((1 - x.p / x.o) * 100)}% today</li></ul><p class="price"><b>${money(x.p)}</b><s>${money(x.o)}</s></p><button class="btn" onclick="add(${x.id})">Add to cart</button><button class="btn alt" onclick="add(${x.id},1)">Buy now</button></div></div>`;
+            }
+            const tot = () => Object.keys(cart).reduce((a, id) => a + G.find(g => g.id == id).p * cart[id], 0) * (1 - disc);
+            function renderCheckout() {
+                const ids = Object.keys(cart);
+                $("#sum").innerHTML = ids.length ? ids.map(id => { const x = G.find(g => g.id == id); return `<div class="it"><span>${x.e}</span><div><b>${x.n}</b><br>Qty ${cart[id]}</div><b>${money(x.p * cart[id])}</b></div>` }).join("") + (disc ? `<div class="tot" style="margin-top:14px"><span>Loot discount</span><b>−${Math.round(disc * 100)}%</b></div>` : "") + `<div class="tot" style="margin-top:14px"><span>Total</span><b>${money(tot())}</b></div>` : '<p class="empty">Your cart is empty. <a href="#store" style="color:var(--a)">Browse the store</a></p>';
+            }
+            async function placeOrder() {
+                if (!Object.keys(cart).length) { toast("Your cart is empty"); return }
+                if (!$("#nm").value.trim() || !$("#em").value.includes("@")) { toast("Enter your name and a valid email"); return }
+                if (!user) { toast("Log in to place your order"); location.hash = "#login"; return }
+                const items = Object.keys(cart).map(id => G.find(g => g.id == id).n + " x" + cart[id]).join(", ");
+                const r = await api("/orders", "POST", { items, total: +tot().toFixed(2) });
+                if (!r.ok) { toast(r.d.error || "Could not save your order"); return }
+                confetti(); cart = {}; disc = 0; renderCart(); location.hash = "#account"; toast("Order placed. Your keys are on the way!")
+            }
+            function sendMsg() { if (!$("#sm").value.trim()) { toast("Write a message first"); return } $("#sm").value = ""; toast("Message sent. We reply within a day.") }
+            let user = null, demo = false, dU = { "demo@nexusplay.com": { name: "Demo Player", email: "demo@nexusplay.com", password: "demo123" } }, dO = [];
+            const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            async function api(path, method = "GET", body) {
+                if (!demo) {
+                    try {
+                        const r = await fetch("/api" + path, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+                        if ((r.headers.get("content-type") || "").includes("json")) return { ok: r.ok, d: await r.json() };
+                    } catch (e) { }
+                    demo = true;
+                }
+                return demoApi(path, method, body);
+            }
+            function demoApi(path, method, b) {
+                const bad = m => ({ ok: false, d: { error: m } });
+                if (path === "/me") return user ? { ok: true, d: user } : bad("Not logged in.");
+                if (path === "/register") {
+                    const em = (b.email || "").trim().toLowerCase();
+                    if (!(b.name || "").trim() || !em.includes("@") || (b.password || "").length < 6) return bad("Enter a name, a valid email and a password of at least 6 characters.");
+                    if (dU[em]) return bad("That email is already registered. Log in instead.");
+                    dU[em] = { name: b.name.trim(), email: em, password: b.password }; return { ok: true, d: { name: dU[em].name, email: em } }
+                }
+                if (path === "/login") { const u = dU[(b.email || "").trim().toLowerCase()]; if (!u || u.password !== b.password) return bad("Wrong email or password."); return { ok: true, d: { name: u.name, email: u.email } } }
+                if (path === "/logout") return { ok: true, d: {} };
+                if (path === "/orders" && method === "POST") { dO.unshift({ items: b.items, total: b.total, createdAt: new Date().toISOString() }); return { ok: true, d: {} } }
+                if (path === "/orders") return { ok: true, d: dO };
+            }
+            function renderAuth() {
+                $("#auth").innerHTML = user ? `<a href="#account">Hi, ${esc(user.name)}</a><button class="lo" onclick="logout()">Log out</button>` : "";
+                document.body.classList.toggle("locked", !user);
+                $("#demonote").textContent = demo ? "Demo mode: no database found. Log in with demo@nexusplay.com and demo123, or sign up. Accounts last until you refresh. Run the Spring Boot project to save them in the database." : "";
+            }
+            async function boot() {
+                setTimeout(() => $("#splash").classList.add("done"), 7000);
+                const t0 = Date.now(), r = await api("/me");
+                user = r.ok ? r.d : null; renderAuth();
+                setTimeout(() => { if (!user) { try { history.replaceState(null, "", "#login") } catch (e) { location.hash = "#login" } } route(); $("#splash").classList.add("done") }, Math.max(0, 1700 - (Date.now() - t0)));
+            }
+            function setBusy(sel, on, label) { const b = $(sel); b.disabled = on; b.innerHTML = on ? '<span class="spin"></span>Please wait' : label }
+            function loader(msg, ms, fn) {
+                const sp = $("#splash"), bar = sp.querySelector("i");
+                $("#spmsg").textContent = msg; bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; bar.style.animationDuration = ms + "ms";
+                sp.classList.remove("done");
+                setTimeout(() => { fn(); sp.classList.add("done") }, ms);
+            }
+            function tab(n) { [1, 2].forEach(i => { $("#pane" + i).hidden = i !== n; $("#tab" + i).classList.toggle("on", i === n) }); $("#lerr").textContent = $("#serr").textContent = "" }
+            function eye(id, b) { const i = $("#" + id); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "Show" : "Hide" }
+            document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { const q = e.target.closest("#pane1,#pane2"); if (q) (q.id === "pane1" ? doLogin : doSignup)() } });
+            async function doLogin() {
+                setBusy("#lbtn", true); $("#lerr").textContent = "";
+                const r = await api("/login", "POST", { email: $("#le").value, password: $("#lp").value });
+                setBusy("#lbtn", false, "Log in");
+                if (!r.ok) { $("#lerr").textContent = r.d.error; return }
+                user = r.d; $("#lp").value = "";
+                loader("Signing you in…", 1500, () => { renderAuth(); location.hash = "#home"; toast("Welcome back, " + user.name) });
+            }
+            async function doSignup() {
+                setBusy("#sbtn", true); $("#serr").textContent = "";
+                const r = await api("/register", "POST", { name: $("#sn").value, email: $("#se").value, password: $("#sp").value });
+                setBusy("#sbtn", false, "Create account");
+                if (!r.ok) { $("#serr").textContent = r.d.error; return }
+                user = r.d; $("#sp").value = "";
+                loader("Creating your account…", 1500, () => { renderAuth(); location.hash = "#home"; toast("Welcome to Nexus Play, " + user.name) });
+            }
+            async function logout() {
+                await api("/logout", "POST");
+                loader("Signing you out…", 900, () => { user = null; cart = {}; disc = 0; renderAuth(); renderCart(); location.hash = "#login"; toast("You are logged out") });
+            }
+            async function renderAccount() {
+                if (!user) { location.hash = "#login"; return }
+                const r = await api("/orders"), o = r.ok ? r.d : [];
+                $("#acct").innerHTML = `<p class="sub">${esc(user.name)}, ${esc(user.email)}</p><button class="btn alt" style="margin:0 0 20px" onclick="logout()">Log out</button><h3 class="lh" style="margin-top:0">Order history</h3>` + (o.length ? o.map(x => `<div class="it"><div><b>${esc(x.items)}</b><br><span class="sub" style="margin:0">${new Date(x.createdAt).toLocaleDateString()}</span></div><b>${money(x.total)}</b></div>`).join("") : '<p class="empty">No orders yet. <a href="#store" style="color:var(--a)">Find a game</a></p>');
+            }
+            function route() {
+                const h = location.hash.slice(1) || "home";
+                if (!user && h !== "login") { location.hash = "#login"; return }
+                if (user && h === "login") { location.hash = "#home"; return }
+                document.body.classList.toggle("locked", !user);
+                const p = h.startsWith("game-") ? "game" : ["home", "store", "deals", "wishlist", "checkout", "support", "loot", "about", "login", "account"].includes(h) ? h : "home";
+                if (p === "game") renderGame(+h.slice(5));
+                if (p === "home") fill("#featgrid", G.slice(0, 4));
+                if (p === "store") renderGrid();
+                if (p === "deals") fill("#dealgrid", [...G].sort((a, b) => b.o / b.p - a.o / a.p));
+                if (p === "wishlist") fill("#wishgrid", G.filter(g => wish.has(g.id)));
+                if (p === "checkout") { renderCheckout(); if (user) { $("#nm").value = user.name; $("#em").value = user.email } }
+                if (p === "account") renderAccount();
+                document.querySelectorAll(".page").forEach(e => e.classList.toggle("on", e.dataset.p === p));
+                document.querySelectorAll("nav a").forEach(a => a.classList.toggle("cur", a.getAttribute("href") === "#" + p));
+                scrollTo(0, 0); bindTilt();
+            }
+            addEventListener("hashchange", route);
+            renderFilters(); renderGrid();
+            fill("#featgrid", G.slice(0, 4));
+            renderCart(); boot();
+
+            /* 3D background */
+            let mx = 0, my = 0;
+            addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; const g = $("#glow"); g.style.left = e.clientX + "px"; g.style.top = e.clientY + "px" });
+            try {
+                const R = new THREE.WebGLRenderer({ canvas: $("#bg"), antialias: true, alpha: true });
+                R.setPixelRatio(Math.min(devicePixelRatio, 2));
+                const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(60, 1, .1, 200); C.position.z = 14;
+                S.add(new THREE.AmbientLight(0x6655aa, .9));
+                const l1 = new THREE.PointLight(0x27e8ff, 2.2, 60); l1.position.set(-8, 6, 8); S.add(l1);
+                const l2 = new THREE.PointLight(0xff3fd8, 2.2, 60); l2.position.set(9, -5, 6); S.add(l2);
+                const grp = new THREE.Group(); S.add(grp);
+                const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(2.6, .8, 180, 24), new THREE.MeshStandardMaterial({ color: 0x8a5cff, metalness: .85, roughness: .22, emissive: 0x1d0c5e }));
+                const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(5, 1), new THREE.MeshBasicMaterial({ color: 0x27e8ff, wireframe: true, transparent: true, opacity: .22 }));
+                grp.add(knot, wire);
+                const cubes = [];
+                for (let i = 0; i < 16; i++) {
+                    const m = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, .7), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xff3fd8 : 0x27e8ff, metalness: .6, roughness: .3, emissive: i % 2 ? 0x4a0a40 : 0x06404a }));
+                    m.position.set((Math.random() - .5) * 34, (Math.random() - .5) * 20, (Math.random() - .5) * 14 - 4);
+                    m.userData = { s: Math.random() * .02 + .005, o: Math.random() * 6 }; S.add(m); cubes.push(m)
+                }
+                const pg = new THREE.BufferGeometry(), pa = new Float32Array(1800);
+                for (let i = 0; i < pa.length; i++)pa[i] = (Math.random() - .5) * 90;
+                pg.setAttribute("position", new THREE.BufferAttribute(pa, 3));
+                const stars = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: .12, transparent: true, opacity: .8 })); S.add(stars);
+                function size() {
+                    R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; C.updateProjectionMatrix();
+                    const w = innerWidth > 800; grp.position.x = w ? 5.5 : 0; grp.position.z = w ? 0 : -6
+                }
+                addEventListener("resize", size); size();
+                const t0 = performance.now();
+                (function loop() {
+                    const t = (performance.now() - t0) / 1000, sy = scrollY;
+                    knot.rotation.x = t * .4 + sy * .002; knot.rotation.y = t * .6; wire.rotation.y = -t * .2; wire.rotation.x = t * .1;
+                    grp.position.y = -sy * .006; grp.scale.setScalar(1 + Math.sin(t * 1.4) * .03);
+                    cubes.forEach(c => { c.rotation.x += c.userData.s; c.rotation.y += c.userData.s * 1.3; c.position.y += Math.sin(t + c.userData.o) * .004 });
+                    stars.rotation.y = t * .01 + sy * .0003;
+                    C.position.x += (mx * 3 - C.position.x) * .05; C.position.y += (-my * 2 - C.position.y) * .05; C.lookAt(0, 0, 0);
+                    R.render(S, C); requestAnimationFrame(loop)
+                })();
+            } catch (err) { console.warn("3D background unavailable", err) }
+        </script>
+    </body>
+
+    </html>

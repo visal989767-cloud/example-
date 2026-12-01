@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIDE – High-Performance Sneakers & 3D Footwear Lab</title>
+  <meta name="description" content="Experience the future of footwear with STRIDE. Premium performance sneakers, real-time 3D sneaker studio, fast worldwide shipping and iconic streetwear drops.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+
+  <!-- Google Fonts & Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js CDN for Interactive 3D Sneaker Background & Studio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div id="prog"></div>
+
+  <!-- Preloader Screen -->
+  <div id="pre">
+    <div class="pre-logo">STRI<span>D</span>E</div>
+    <div class="pre-bar"></div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="top-left">
+        <span>⚡ <b>NEW DROP 2026</b> AVAILABLE NOW</span>
+      </div>
+      <div class="top-promo">
+        FREE GLOBAL EXPRESS DELIVERY OVER $100 · USE CODE <b>STRIDE10</b> FOR 10% OFF
+      </div>
+      <div class="top-right">
+        <span>CURRENCY:</span>
+        <select id="currencySelect" class="curr-select" title="Change Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header id="siteHeader">
+    <div class="wrap nav">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo" data-page="home">
+        STRI<b>D</b>E<span class="dot"></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active" data-page="home">Home</a>
+        <a href="#shop" class="nav-link" data-page="shop">Shop All</a>
+        <a href="#studio" class="nav-link badge-3d" data-page="studio">
+          3D Studio <span class="badge-tag">NEW</span>
+        </a>
+        <a href="#about" class="nav-link" data-page="about">About &amp; Lab</a>
+        <a href="#contact" class="nav-link" data-page="contact">Tracking &amp; Help</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="nav-actions">
+        <!-- Live Quick Search -->
+        <label class="search-box">
+          <span>🔍</span>
+          <input type="text" id="globalSearchInput" placeholder="Search sneakers, models...">
+        </label>
+
+        <!-- Wishlist Button -->
+        <button class="nav-btn" id="wishOpenBtn" title="Wishlist">
+          ♥
+          <span class="badge-count wish-count">0</span>
+        </button>
+
+        <!-- Cart Open Button -->
+        <button class="cart-cta-btn" id="cartOpenBtn">
+          <span>Bag</span>
+          <span class="cart-count">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="mobileMenuToggle" title="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PAGE 1: HOME PAGE VIEW
+       ========================================================= -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero Section with 3D Sneaker Background -->
+    <section class="hero-section">
+      <div class="hero-backdrop-watermark">STRIDE</div>
+      <div class="wrap hero-grid">
+        <!-- Hero Text Content -->
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            AEROPUSH PRO V4 · 2026 EDITION
+          </div>
+          <h1 class="hero-title">
+            WALK YOUR <br>
+            <span class="accent-text">OWN WAY.</span> <br>
+            <span class="neon-text">IN 3D MOTION.</span>
+          </h1>
+          <p class="hero-desc">
+            Engineered at the intersection of track-proven kinetics and high-fashion aesthetics. Featuring responsive air-cushioning and zero-waste 3D matrix knitting.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#shop" class="btn btn-primary" data-page="shop">
+              Explore Collection →
+            </a>
+            <a href="#studio" class="btn btn-neon" data-page="studio">
+              Launch 3D Studio ✦
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Sneaker Showcase Stage -->
+        <div class="hero-3d-stage" id="hero3dStage">
+          <!-- Ambient 3D Glowing Halo -->
+          <div class="hero-3d-ambient-glow" id="heroAmbientGlow"></div>
+
+          <!-- 3D Floating Particle Canvas -->
+          <canvas id="heroParticlesCanvas" class="hero-particles-canvas"></canvas>
+
+          <!-- The Floating 3D Sneaker Card with Physics & Parallax -->
+          <div class="hero-3d-card" id="hero3dCard">
+            <!-- Dynamic 3D Floating Tech Pins in Mid-Air -->
+            <div class="tech-pin pin-1" id="pinSole" title="Dual Cushioning Unit">
+              <small>Dual Cushioning</small>
+              <b>ABZORB &amp; N-ergy <span>88% Rebound</span></b>
+            </div>
+            <div class="tech-pin pin-2" id="pinUpper" title="Upper Architecture">
+              <small>Upper Architecture</small>
+              <b>1906R Heritage Mesh <span>Breathable Matrix</span></b>
+            </div>
+            <div class="tech-pin pin-3" id="pinLock" title="Midfoot Stability Cage">
+              <small>Midfoot Cage</small>
+              <b>N-Lock Webbing <span>Pro Torsion</span></b>
+            </div>
+
+            <!-- Shoe Photo Frame with Depth & Rounded Glass Aesthetic -->
+            <div class="shoe-photo-frame" id="shoePhotoFrame">
+              <img id="heroShoeImg" src="hero-shoe-crop.jpg" alt="New Balance 1906R Silver Mocha Sneaker" class="hero-shoe-img">
+              
+              <!-- Dynamic Specular Glare Layer that follows cursor -->
+              <div class="glare-sheen" id="heroGlareSheen"></div>
+              
+              <!-- Holographic Corner Badges -->
+              <div class="holo-tag top-left">EXCLUSIVE DROP · 2026</div>
+              <div class="holo-tag top-right">VERIFIED AUTHENTIC ✓</div>
+            </div>
+
+            <!-- Bottom Floating 3D Product Tag -->
+            <div class="card-bottom-tag" id="cardBottomTag">
+              <div>
+                <span class="tag-brand" id="heroCardBrand">New Balance · Heritage Running</span>
+                <h4 class="tag-title" id="heroCardTitle">1906R Silver Mocha</h4>
+                <div class="tag-price" id="heroCardPrice">$149.00 <span class="tag-orig">$179.00</span></div>
+              </div>
+              <button class="btn btn-primary" id="heroQuickAddBtn" data-quick="9">
+                + Quick Add
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic 3D Contact Shadow Plane -->
+          <div class="hero-contact-shadow" id="heroContactShadow"></div>
+
+          <!-- Stage Control Bar -->
+          <div class="stage-control-bar">
+            <span>SHOWCASE:</span>
+            <div class="style-selector-pills">
+              <button class="style-pill active" data-img="hero-shoe-crop.jpg" data-id="9" data-name="1906R Silver Mocha" data-price="149" data-brand="New Balance · Heritage Running">
+                1906R Mocha
+              </button>
+              <button class="style-pill" data-img-idx="0" data-id="1" data-name="Court Vision Low" data-price="89" data-brand="Nike · Low Top">
+                Court Vision
+              </button>
+              <button class="style-pill" data-img-idx="1" data-id="2" data-name="Dunk Low Panda" data-price="119" data-brand="Nike · Low Top">
+                Dunk Panda
+              </button>
+              <button class="style-pill" data-img-idx="3" data-id="4" data-name="530 Silver Navy" data-price="109" data-brand="New Balance · Running">
+                530 Silver
+              </button>
+            </div>
+            <div class="stage-hint">Move mouse to tilt in 3D · Drag to spin ↺</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Brand Ticker -->
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span>NIKE <i>✦</i></span>
+        <span>NEW BALANCE <i>✦</i></span>
+        <span>ASICS <i>✦</i></span>
+        <span>STRIDE ORIGINALS <i>✦</i></span>
+        <span>AEROPUSH LABS <i>✦</i></span>
+        <span>FREE WORLDWIDE SHIPPING <i>✦</i></span>
+        <span>30-DAY EASY RETURNS <i>✦</i></span>
+        <span>LIMITED RUN DROPS <i>✦</i></span>
+        <span>NIKE <i>✦</i></span>
+        <span>NEW BALANCE <i>✦</i></span>
+        <span>ASICS <i>✦</i></span>
+        <span>STRIDE ORIGINALS <i>✦</i></span>
+        <span>AEROPUSH LABS <i>✦</i></span>
+        <span>FREE WORLDWIDE SHIPPING <i>✦</i></span>
+      </div>
+    </div>
+
+    <!-- Value Proposition Perks -->
+    <div class="wrap">
+      <div class="perks-grid">
+        <div class="perk-card">
+          <div class="perk-icon">🚚</div>
+          <div class="perk-text">
+            <h4>Free Global Shipping</h4>
+            <p>On all orders over $100 worldwide.</p>
+          </div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">↩</div>
+          <div class="perk-text">
+            <h4>30-Day Free Returns</h4>
+            <p>Hassle-free exchanges and instant refunds.</p>
+          </div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">🛡️</div>
+          <div class="perk-text">
+            <h4>100% Authentic</h4>
+            <p>Direct from verified performance makers.</p>
+          </div>
+        </div>
+        <div class="perk-card">
+          <div class="perk-icon">💬</div>
+          <div class="perk-text">
+            <h4>24/7 VIP Concierge</h4>
+            <p>Live chat support with sneaker specialists.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending Drops Featured Showcase -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="sub">Curated Selection</span>
+            <h2 class="section-title">Trending Drops</h2>
+          </div>
+          <a href="#shop" class="btn btn-secondary" data-page="shop">
+            View All Sneakers →
+          </a>
+        </div>
+        <div class="products-grid" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3D Innovation Lab Feature Spotlight -->
+    <section class="section" style="background: var(--bg-card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="wrap" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+        <div>
+          <span class="sub">Innovation Spotlight</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">
+            Engineered In Our <br>
+            <span class="accent-text">3D Footwear Lab</span>
+          </h2>
+          <p style="color: var(--text-muted); font-size: 16px; line-height: 1.7; margin-bottom: 24px;">
+            Every pair of STRIDE sneakers starts as a volumetric 3D simulation. By pressure-mapping 40,000 foot strikes across Olympic sprinters and marathon runners, our proprietary <b>Aeropush v4</b> sole delivers 84% kinetic return while shaving 35% off traditional sneaker weights.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px;">
+            <div style="background: var(--bg-soft); border: 1px solid var(--line); padding: 16px; border-radius: var(--radius-md);">
+              <b style="font-size: 24px; color: var(--neon); display: block;">260g</b>
+              <small style="color: var(--text-muted);">Ultralight Tare Weight</small>
+            </div>
+            <div style="background: var(--bg-soft); border: 1px solid var(--line); padding: 16px; border-radius: var(--radius-md);">
+              <b style="font-size: 24px; color: var(--brand); display: block;">84%</b>
+              <small style="color: var(--text-muted);">Energy Return Ratio</small>
+            </div>
+          </div>
+          <a href="#studio" class="btn btn-neon" data-page="studio">
+            Customize in 3D Studio →
+          </a>
+        </div>
+        <div style="background: radial-gradient(circle, #1e1f2b 0%, #0d0e13 80%); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 40px; text-align: center;">
+          <div style="font-size: 96px; margin-bottom: 10px;">👟</div>
+          <h3 style="font-family: var(--font-display); font-size: 24px; margin-bottom: 8px;">Explore Full 360° Specs</h3>
+          <p style="color: var(--text-muted); font-size: 14px; max-width: 380px; margin: 0 auto 20px;">
+            Disassemble the midsole, toggle CAD wireframe blueprints, and personalize your sole and upper colors in real time.
+          </p>
+          <a href="#studio" class="btn btn-secondary" data-page="studio">Open 3D Studio (Interactive)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Sale Countdown Banner -->
+    <div class="wrap">
+      <div class="flash-banner">
+        <div class="flash-content">
+          <h2>FLASH SALE – UP TO 40% OFF</h2>
+          <p>Limited drops &amp; select colorways. Exclusive pricing ends tonight at midnight.</p>
+          <div class="timer-wrap">
+            <div class="timer-box">
+              <b id="timerHours">00</b>
+              <small>HOURS</small>
+            </div>
+            <div class="timer-box">
+              <b id="timerMins">00</b>
+              <small>MINS</small>
+            </div>
+            <div class="timer-box">
+              <b id="timerSecs">00</b>
+              <small>SECS</small>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-neon" onclick="window.StrideApp.nav('shop'); document.querySelector('[data-cat=Sale]')?.click();">
+          Shop the Flash Sale →
+        </button>
+      </div>
+    </div>
+
+    <!-- Verified Customer Testimonials -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head" style="text-align: center; justify-content: center;">
+          <div>
+            <span class="sub">Real Feedback</span>
+            <h2 class="section-title">Loved by Runners &amp; Collectors</h2>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+          <div class="perk-card" style="flex-direction: column; padding: 28px;">
+            <div style="color: #fbbf24; font-size: 18px; margin-bottom: 12px;">★★★★★</div>
+            <p style="font-size: 15px; color: var(--text); line-height: 1.6; margin-bottom: 16px;">
+              “The 3D customizer was so fun to use and the shoes arrived in 2 days. The Aeropush cushioning feels like walking on energetic clouds.”
+            </p>
+            <small style="color: var(--text-muted); font-weight: 700;">— Marcus V., Verified Marathoner</small>
+          </div>
+          <div class="perk-card" style="flex-direction: column; padding: 28px;">
+            <div style="color: #fbbf24; font-size: 18px; margin-bottom: 12px;">★★★★★</div>
+            <p style="font-size: 15px; color: var(--text); line-height: 1.6; margin-bottom: 16px;">
+              “Cleanest sneaker website I've ever experienced. Photos and 3D preview match the real sneaker 100%. Quality is second to none.”
+            </p>
+            <small style="color: var(--text-muted); font-weight: 700;">— Sophea K., Designer &amp; Collector</small>
+          </div>
+          <div class="perk-card" style="flex-direction: column; padding: 28px;">
+            <div style="color: #fbbf24; font-size: 18px; margin-bottom: 12px;">★★★★★</div>
+            <p style="font-size: 15px; color: var(--text); line-height: 1.6; margin-bottom: 16px;">
+              “Ordered the Dunk Low Street Art and Gel-Venture 6. Both arrived in luxury packaging with extra braided laces. 10/10 service!”
+            </p>
+            <small style="color: var(--text-muted); font-weight: 700;">— Linda P., Streetwear Enthusiast</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PAGE 2: SHOP / CATALOG PAGE VIEW
+       ========================================================= -->
+  <main id="page-shop" class="page-view">
+    <div class="wrap" style="padding-top: 40px;">
+      <!-- Catalog Header -->
+      <div class="section-head">
+        <div>
+          <span class="sub">Full Footwear Catalog</span>
+          <h1 class="section-title">All Sneakers</h1>
+          <p id="shopCountLabel" style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Showing 8 sneakers</p>
+        </div>
+      </div>
+
+      <!-- Filter Controls Bar -->
+      <div class="filter-bar">
+        <!-- Category Filter Chips -->
+        <div class="chips-wrap" id="shopChipsWrap"></div>
+
+        <!-- Secondary Filters -->
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <input type="text" id="shopSearchInput" placeholder="Filter this view..." style="background: var(--bg-card); border: 1px solid var(--line); padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; width: 170px;">
+          
+          <select id="shopBrandSelect" class="sort-select" title="Filter by Brand">
+            <option value="All">All Brands</option>
+            <option value="Nike">Nike</option>
+            <option value="New Balance">New Balance</option>
+            <option value="ASICS">ASICS</option>
+            <option value="Stride">STRIDE Originals</option>
+          </select>
+
+          <select id="shopSortSelect" class="sort-select" title="Sort Products">
+            <option value="featured">Featured First</option>
+            <option value="pa">Price: Low to High</option>
+            <option value="pd">Price: High to Low</option>
+            <option value="r">Highest Rated</option>
+            <option value="new">New Drops First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="shopGrid"></div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 3: 3D SNEAKER STUDIO & CUSTOMIZER
+       ========================================================= */
+  <main id="page-studio" class="page-view">
+    <div class="wrap" style="padding-top: 40px;">
+      <div class="section-head">
+        <div>
+          <span class="sub">STRIDE Innovation Lab</span>
+          <h1 class="section-title">Interactive 3D Sneaker Studio</h1>
+          <p style="color: var(--text-muted); font-size: 15px; margin-top: 4px;">
+            Personalize your own high-performance sneaker in real time with our WebGL 3D design studio.
+          </p>
+        </div>
+      </div>
+
+      <!-- Studio Layout -->
+      <div class="studio-layout">
+        <!-- 3D Canvas Viewport -->
+        <div class="studio-viewport" id="studio3dWrap">
+          <!-- Studio Tool Toggles -->
+          <div class="studio-tools-overlay">
+            <button class="tool-btn" id="studioExplodedBtn">
+              <span>⚡</span> Exploded Tech View
+            </button>
+            <button class="tool-btn" id="studioWireframeBtn">
+              <span>📐</span> CAD Wireframe
+            </button>
+            <button class="tool-btn" id="studioAutoSpinBtn">
+              <span>🔄</span> Auto Spin 360°
+            </button>
+            <button class="tool-btn" id="studioResetBtn">
+              <span>🎯</span> Reset Camera
+            </button>
+          </div>
+
+          <!-- Ambient 3D Glow in Studio -->
+          <div class="studio-ambient-glow" id="studioAmbientGlow"></div>
+
+          <!-- 3D Sneaker Customizer Card with Action Physics -->
+          <div class="studio-3d-card" id="studio3dCard">
+            <!-- Normal Shoe Photo Frame -->
+            <div class="studio-photo-frame" id="studioPhotoFrame">
+              <img id="studioShoeImg" src="hero-shoe-crop.jpg" alt="Custom Sneaker 1906R" class="studio-shoe-img">
+              
+              <!-- Specular Light Sheen Overlay -->
+              <div class="glare-sheen" id="studioGlareSheen"></div>
+
+              <!-- Dynamic Color Tint Filter Layer -->
+              <div class="studio-color-tint" id="studioColorTint"></div>
+
+              <!-- CAD Holographic Wireframe Grid Overlay -->
+              <div class="studio-wireframe-grid" id="studioWireframeGrid"></div>
+
+              <!-- Exploded View Callout Badges -->
+              <div class="exploded-callout callout-top" id="calloutUpper">Laces &amp; Matrix Mesh</div>
+              <div class="exploded-callout callout-mid" id="calloutMid">ABZORB Foam Core</div>
+              <div class="exploded-callout callout-bot" id="calloutSole">Rubber Traction Outsole</div>
+            </div>
+
+            <!-- Customizer Badge Pill -->
+            <div class="studio-active-badge" id="studioActiveBadge">
+              <span class="active-part-dot" id="studioActiveDot"></span>
+              <span id="studioActiveLabel">Upper: Volt Neon (#cfff04)</span>
+            </div>
+          </div>
+
+          <!-- Contact Shadow Plane -->
+          <div class="studio-contact-shadow" id="studioContactShadow"></div>
+
+          <div class="studio-drag-hint">Move mouse to tilt in 3D · Drag to rotate 360° ↺</div>
+        </div>
+
+        <!-- Customizer Controls Panel -->
+        <div class="studio-panel">
+          <div class="studio-panel-header">
+            <h2>Custom Sneaker v4</h2>
+            <p>Select a part to customize its color and material finish.</p>
+          </div>
+
+          <!-- Part Selector Tabs -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">
+              1. Choose Component
+            </label>
+            <div class="part-selector-tabs">
+              <button class="part-tab active" data-part="upper">Upper Shell</button>
+              <button class="part-tab" data-part="sole">Outsole</button>
+              <button class="part-tab" data-part="accent">Swoosh</button>
+              <button class="part-tab" data-part="laces">Laces</button>
+            </div>
+          </div>
+
+          <!-- Color Swatches Grid -->
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">
+              2. Apply Color Palette
+            </label>
+            <div class="swatches-grid">
+              <button class="color-option active" data-color="#cfff04" style="background: #cfff04;" title="Volt Neon"></button>
+              <button class="color-option" data-color="#e4472b" style="background: #e4472b;" title="Stride Crimson"></button>
+              <button class="color-option" data-color="#06b6d4" style="background: #06b6d4;" title="Cyan Frost"></button>
+              <button class="color-option" data-color="#18181b" style="background: #18181b;" title="Stealth Obsidian"></button>
+              <button class="color-option" data-color="#f4f4f5" style="background: #f4f4f5;" title="Glacier White"></button>
+              <button class="color-option" data-color="#d97706" style="background: #d97706;" title="Mocha Amber"></button>
+              <button class="color-option" data-color="#a855f7" style="background: #a855f7;" title="Purple Haze"></button>
+              <button class="color-option" data-color="#22c55e" style="background: #22c55e;" title="Mint Rush"></button>
+              <button class="color-option" data-color="#ec4899" style="background: #ec4899;" title="Cyber Pink"></button>
+              <button class="color-option" data-color="#3b82f6" style="background: #3b82f6;" title="Cobalt Blue"></button>
+              <button class="color-option" data-color="#78716c" style="background: #78716c;" title="Titanium Slate"></button>
+              <button class="color-option" data-color="#fef08a" style="background: #fef08a;" title="Solar Yellow"></button>
+            </div>
+          </div>
+
+          <!-- Dynamic Tech Specs Box -->
+          <div class="custom-spec-box">
+            <div class="spec-item">
+              <small>Calculated Weight</small>
+              <b>260 Grams</b>
+            </div>
+            <div class="spec-item">
+              <small>Energy Rebound</small>
+              <b>84% Kinetic</b>
+            </div>
+            <div class="spec-item">
+              <small>Tread Grip</small>
+              <b>Aero-Trak Pro</b>
+            </div>
+          </div>
+
+          <!-- Price & Order Action -->
+          <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div>
+                <span style="font-size: 13px; color: var(--text-muted);">Custom Lab Edition</span>
+                <div style="font-size: 26px; font-weight: 900;">$159.00</div>
+              </div>
+              <div style="font-size: 12px; color: var(--neon); background: rgba(207, 255, 4, 0.12); padding: 4px 10px; border-radius: var(--radius-full); font-weight: 700;">
+                ✓ Made to Order
+              </div>
+            </div>
+            <button class="btn btn-primary" id="studioAddCustomBtn" style="width: 100%;">
+              Order Custom Sneaker ($159) →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 4: ABOUT US & PERFORMANCE LAB
+       ========================================================= -->
+  <main id="page-about" class="page-view">
+    <div class="wrap">
+      <div class="about-hero">
+        <span class="sub">The STRIDE Manifesto</span>
+        <h1>BORN ON THE TRACK.<br>ENGINEERED FOR THE STREET.</h1>
+        <p>
+          STRIDE was founded in 2020 by a collective of biomechanical engineers, Olympic endurance athletes, and footwear artisans. We rejected conventional mass-production sneakers in favor of iterative 3D digital simulation, regenerative materials, and uncompromising performance.
+        </p>
+      </div>
+
+      <!-- 4 Pillars -->
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>Aeropush Kinetics</h3>
+          <p>Dual-density supercritical foam infused with micro-nitrogen pockets for 84% rebound efficiency with zero packed-out fatigue.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>Matrix 3D Knit</h3>
+          <p>Zero-waste automated knit uppers using 85% ocean-reclaimed polymeric yarn, mapped to precise anatomical flex zones.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>Carbon Propulsion</h3>
+          <p>Multi-axial carbon composite torsional shank plates delivering stability through high-speed directional changes.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04</div>
+          <h3>Circular Lifecycle</h3>
+          <p>Every pair is fully recyclable through the STRIDE ReLoop program, melting spent soles into raw polymer for future drops.</p>
+        </div>
+      </div>
+
+      <!-- Innovation Timeline -->
+      <div class="timeline-section">
+        <div class="section-head" style="text-align: center; justify-content: center;">
+          <div>
+            <span class="sub">Our Journey</span>
+            <h2 class="section-title">Milestones of Innovation</h2>
+          </div>
+        </div>
+        <div class="timeline-track">
+          <div class="timeline-item">
+            <div class="timeline-box">
+              <div class="year">2020 · Foundation</div>
+              <h4>First Aeropush Foam Patent</h4>
+              <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+                Engineered the prototype v1 sole in our Shibuya research facility, achieving 25% higher bounce than conventional EVA foam.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-box">
+              <div class="year">2022 · Breakthrough</div>
+              <h4>The 260g Milestone</h4>
+              <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+                Released the Volt Runner, breaking international lightweight records for daily cushioning footwear while maintaining full rubber lug durability.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-box">
+              <div class="year">2024 · Collaboration</div>
+              <h4>Limited Street Art Editions</h4>
+              <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+                Partnered with global creators to fuse high-fashion design graphics with track-ready performance ergonomics.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-box">
+              <div class="year">2026 · The Future</div>
+              <h4>Real-Time 3D Footwear Lab</h4>
+              <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">
+                Launched our browser-native 3D customizer studio, letting customers co-create personalized footwear in real-time WebGL.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 5: ORDER TRACKING, FAQ & CONTACT SUPPORT
+       ========================================================= -->
+  <main id="page-contact" class="page-view">
+    <div class="wrap" style="padding-top: 40px;">
+      <div class="section-head">
+        <div>
+          <span class="sub">Customer Experience</span>
+          <h1 class="section-title">Tracking &amp; Support Concierge</h1>
+        </div>
+      </div>
+
+      <!-- Live Order Tracker Simulator -->
+      <div class="tracking-card">
+        <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 800;">
+          Live Order Tracker 📦
+        </h3>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+          Enter your 8-digit STRIDE Order ID (e.g. <b>#ST492810</b>) to track real-time dispatch progress.
+        </p>
+
+        <div class="tracking-search-bar">
+          <input type="text" id="orderTrackInput" placeholder="Enter Order # (e.g. ST492810)" value="ST492810">
+          <button class="btn btn-primary" id="trackOrderBtn">Track Package</button>
+        </div>
+
+        <div class="tracking-progress-wrap">
+          <div class="tracking-step done">
+            <div class="step-icon">✓</div>
+            <small>Order Placed</small>
+          </div>
+          <div class="tracking-step done">
+            <div class="step-icon">⚙️</div>
+            <small>Quality Tested</small>
+          </div>
+          <div class="tracking-step done">
+            <div class="step-icon">✈️</div>
+            <small>In Transit</small>
+          </div>
+          <div class="tracking-step current">
+            <div class="step-icon">🚚</div>
+            <small>Out for Delivery</small>
+          </div>
+          <div class="tracking-step">
+            <div class="step-icon">📦</div>
+            <small>Delivered</small>
+          </div>
+        </div>
+
+        <div id="trackStatusText" style="background: var(--bg-soft); border: 1px solid var(--line); padding: 16px 20px; border-radius: var(--radius-md); font-size: 14px; line-height: 1.6;">
+          Order <b>#ST492810</b> is currently <b>Out for Delivery</b> via DHL Express Priority. Estimated arrival: <b>Today before 6:00 PM</b>.
+        </div>
+      </div>
+
+      <!-- Support Grid: Contact Form + FAQ -->
+      <div class="support-grid">
+        <!-- Contact Form -->
+        <form class="contact-form" id="supportForm">
+          <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 800;">Direct Message Our Team</h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">
+            Questions on sizing, custom orders, or collaborations? We respond in under 2 hours.
+          </p>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required placeholder="Alex Mercer">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required placeholder="alex@domain.com">
+          </div>
+
+          <div class="form-group">
+            <label>Inquiry Department</label>
+            <select>
+              <option>Order Status &amp; Tracking</option>
+              <option>Size &amp; Fit Recommendations</option>
+              <option>3D Customizer Technical Support</option>
+              <option>Returns &amp; Warranty Exchanges</option>
+              <option>Press &amp; Collaborations</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" required placeholder="How can our sneaker team assist you today?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Send Inquiry →</button>
+        </form>
+
+        <!-- FAQ Accordion -->
+        <div>
+          <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 800; margin-bottom: 16px;">
+            Frequently Asked Questions
+          </h3>
+          <div class="faq-wrap">
+            <div class="faq-item open">
+              <div class="faq-q">
+                <span>How fast is global shipping?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-a">
+                We offer free Express Shipping on orders over $100. Deliveries in North America and Europe typically arrive in 2-3 business days. Worldwide shipments take 3-5 business days via tracked DHL Express.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">
+                <span>What is the STRIDE 30-Day trial policy?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-a">
+                Wear them, run in them, style them for 30 days. If you're not completely blown away by the comfort and fit, return them for a 100% full refund with prepaid return shipping labels included.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">
+                <span>How do STRIDE sizes compare to standard US/EU?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-a">
+                All models run true-to-size (TTS). If you typically wear EU 42 (US 9 in Nike/Adidas), order EU 42. For wider feet on trail models, we recommend going a half-size up.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-q">
+                <span>How do 3D customizer orders work?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-a">
+                When you design in the 3D Studio, our digital lab generates an individual production ticket. Your custom shoe is dyed, assembled, and finished within 5-7 business days before shipping.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       CART DRAWER & SLIDE-OVER
+       ========================================================= -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Shopping Bag (<span class="cart-count">0</span>)</h3>
+        <button class="drawer-close-btn" id="cartCloseBtn">✕</button>
+      </div>
+
+      <!-- Free Shipping Meter -->
+      <div class="free-ship-bar">
+        <div id="shipText">Add items over $100 for <b>FREE Express Shipping</b></div>
+        <div class="ship-meter">
+          <div class="ship-meter-fill" id="shipMeterFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Item Rows -->
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <!-- Cart Summary & Actions -->
+      <div class="cart-footer">
+        <div class="cart-promo-box">
+          <input type="text" id="cartPromoInput" placeholder="Promo code (e.g. STRIDE10)">
+          <button id="cartApplyPromoBtn">Apply</button>
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+
+        <div class="cart-summary-row" id="cartDiscountRow" style="display: none; color: var(--neon);">
+          <span>Promo Discount</span>
+          <span id="cartDiscountVal">-$0.00</span>
+        </div>
+
+        <div class="cart-summary-row">
+          <span>Estimated Express Shipping</span>
+          <span id="cartShipping">FREE</span>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+
+        <button class="btn btn-primary" id="cartCheckoutBtn" style="width: 100%;">
+          Proceed to Checkout →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW MODAL
+       ========================================================= -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="window.StrideApp.closeModals()">✕</button>
+      <div class="quickview-grid">
+        <!-- Media Wrap with Magnifying Zoom -->
+        <div class="quickview-media" id="qvMediaWrap">
+          <img id="qvImg" src="" alt="Sneaker View">
+        </div>
+
+        <!-- Product Details -->
+        <div class="quickview-info">
+          <div>
+            <span id="qvBrand" style="font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;"></span>
+            <h2 id="qvTitle" style="font-family: var(--font-display); font-size: 26px; font-weight: 800; margin: 4px 0 8px;"></h2>
+            <div id="qvRating" style="font-size: 13px; color: #fbbf24; margin-bottom: 8px;"></div>
+            <div id="qvPrice" style="font-size: 24px; font-weight: 900;"></div>
+          </div>
+
+          <p id="qvDesc" style="color: var(--text-muted); font-size: 14px; line-height: 1.6;"></p>
+          <div id="qvUrgency" style="font-size: 12px; color: #ff7354; font-weight: 700;"></div>
+
+          <!-- Size Selector -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Select Size (EU)</label>
+              <span style="font-size: 12px; color: var(--brand); cursor: pointer;" onclick="alert('STRIDE Sizing Guide:\nEU 38 = US 6 Men / 7.5 Women\nEU 40 = US 7.5 Men / 9 Women\nEU 42 = US 9 Men / 10.5 Women\nEU 44 = US 10.5 Men / 12 Women\nEU 45 = US 11.5 Men')">Size Guide 📏</span>
+            </div>
+            <div class="size-selector-grid" id="qvSizesWrap"></div>
+          </div>
+
+          <!-- Quantity Stepper & Add to Bag -->
+          <div style="display: flex; gap: 12px; align-items: center; margin-top: 10px;">
+            <div class="qty-control" style="padding: 10px 16px;">
+              <button id="qvQtyMinus">−</button>
+              <span id="qvQtyVal">1</span>
+              <button id="qvQtyPlus">+</button>
+            </div>
+            <button class="btn btn-primary" id="qvAddBtn" style="flex: 1;">
+              Add to Bag 🛍️
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MULTI-STEP CHECKOUT MODAL
+       ========================================================= -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box checkout-box">
+      <button class="modal-close" onclick="window.StrideApp.closeModals()">✕</button>
+      
+      <!-- Checkout Step Form -->
+      <div id="checkoutStepForm">
+        <span class="checkout-steps-badge" id="checkoutTotalBadge">Total: $0.00</span>
+        <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 800;">Fast Checkout</h2>
+        <p style="color: var(--text-muted); font-size: 13px;">Complete your delivery details for express fulfillment.</p>
+
+        <form class="checkout-form" id="checkoutForm">
+          <input type="text" required placeholder="Full Name (e.g. Alex Mercer)">
+          <input type="email" required placeholder="Email for Tracking Receipt">
+          <input type="text" required placeholder="Street Address">
+          <div class="two-col-inputs">
+            <input type="text" required placeholder="City">
+            <input type="text" required placeholder="ZIP / Postal Code">
+          </div>
+
+          <label style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 4px;">Payment Method</label>
+          <div class="payment-options-grid">
+            <button type="button" class="pay-btn active">💳 Card</button>
+            <button type="button" class="pay-btn"> Apple Pay</button>
+            <button type="button" class="pay-btn">🅿 PayPal</button>
+          </div>
+
+          <input type="text" maxlength="19" required placeholder="Card Number (4242 •••• •••• 4242)" value="4242 8492 1029 4821">
+          <div class="two-col-inputs">
+            <input type="text" maxlength="5" required placeholder="MM/YY" value="08/28">
+            <input type="text" maxlength="4" required placeholder="CVC" value="842">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 10px; width: 100%;">
+            Place Order &amp; Pay Now 🔒
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="checkoutSuccessCard" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toastBox"></div>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" title="Back to Top">↑</button>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 14px;">
+            STRI<b>D</b>E<span class="dot"></span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6; max-width: 320px;">
+            High-performance footwear engineered through 3D volumetric modeling and kinetic return research.
+          </p>
+          <form class="footer-newsletter" id="footerNewsletterForm">
+            <input type="email" required placeholder="Enter email for 10% off">
+            <button type="submit" class="btn btn-primary" style="padding: 8px 18px; font-size: 13px;">Join</button>
+          </form>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="#home" data-page="home">Home</a>
+            <a href="#shop" data-page="shop">All Sneakers</a>
+            <a href="#studio" data-page="studio">3D Customizer</a>
+            <a href="#shop" onclick="document.querySelector('[data-cat=Running]')?.click()">Running Series</a>
+            <a href="#shop" onclick="document.querySelector('[data-cat=Sale]')?.click()">Flash Sale</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Innovation</h4>
+          <div class="footer-links">
+            <a href="#about" data-page="about">Aeropush Foam Lab</a>
+            <a href="#about" data-page="about">3D Knit Sustainability</a>
+            <a href="#about" data-page="about">Carbon Plate Technology</a>
+            <a href="#about" data-page="about">Milestone Timeline</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <div class="footer-links">
+            <a href="#contact" data-page="contact">Live Order Tracking</a>
+            <a href="#contact" data-page="contact">Free Returns &amp; Exchanges</a>
+            <a href="#contact" data-page="contact">Size Guide</a>
+            <a href="#contact" data-page="contact">Contact Specialists</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 STRIDE FOOTWEAR LABS INC. ALL RIGHTS RESERVED.</span>
+        <div style="display: flex; gap: 20px;">
+          <span>🔒 256-Bit SSL Encrypted</span>
+          <span>🚚 DHL Express Tracked</span>
+          <span>🌿 100% Carbon Neutral Shipping</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Scripts -->
+  <script src="products-data.js"></script>
+  <script src="3d-shoe.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
